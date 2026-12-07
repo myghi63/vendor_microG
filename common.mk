@@ -35,6 +35,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     AndroidAuto
 
+# Static framework RRO: makes Android Auto the default holder of the
+# SYSTEM_AUTOMOTIVE_PROJECTION role (static + systemOnly role; the holder is
+# what grants REQUEST_COMPANION_PROFILE_AUTOMOTIVE_PROJECTION). Lives here
+# instead of a device tree so any device inheriting common.mk gets it.
+PRODUCT_PACKAGES += \
+    MicroGFrameworkOverlay
+
 # privapp-permissions: signature|privileged perms for the privileged microG apps
 # and Android Auto (boot fails on user builds without this). default-permissions:
 # auto-grant the runtime perms so the user skips the in-app permission wizard.

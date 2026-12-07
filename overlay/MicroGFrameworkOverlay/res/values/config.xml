@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android Auto: default holder of the android.app.role.SYSTEM_AUTOMOTIVE_PROJECTION
+         role. The role is static (a package only qualifies when listed as a default
+         holder) and systemOnly; holding it is what grants Android Auto
+         REQUEST_COMPANION_PROFILE_AUTOMOTIVE_PROJECTION (internal|role), which the
+         app needs to register the head unit via CompanionDeviceManager; without
+         it the :car service crashes at startup ("Failed to register vehicle with
+         CDM"). Single package: the role is exclusive. -->
+    <string name="config_systemAutomotiveProjection" translatable="false">com.google.android.projection.gearhead</string>
+</resources>

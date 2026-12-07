@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Static framework RRO for the microG integration. isStatic: applied without
+    user/configuration enablement once installed (PRODUCT_PACKAGES is enough;
+    same pattern as the device-tree static framework overlays).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="android.overlay.microg">
+    <overlay android:targetPackage="android"
+             android:isStatic="true"
+             android:priority="1" />
+</manifest>

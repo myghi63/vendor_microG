@@ -71,6 +71,10 @@ harmless on crDroid. `repo sync` discards it; re-source envsetup and check for
   (install-unknown for the stores, overlay for GmsCore), "open by default"
   web-domain approvals and the Android Auto notification-listener pre-grant.
   Config and rules live in its README.
+- `MicroGFrameworkOverlay` → static framework RRO that makes Android Auto the
+  default holder of the `SYSTEM_AUTOMOTIVE_PROJECTION` role (without it the
+  projection companion profile is never granted and the app crashes at
+  startup). Device-independent by design: inheriting `common.mk` is enough.
 
 ### Updating the prebuilts
 

@@ -1,0 +1,9 @@
+// Static framework RRO for the microG integration: sets framework defaults the
+// bundled apps need (see res/values/config.xml). Being static (isStatic in the
+// manifest), listing the module in PRODUCT_PACKAGES is enough for it to be
+// installed and applied on any device tree that inherits common.mk.
+
+runtime_resource_overlay {
+    name: "MicroGFrameworkOverlay",
+    vendor: true,
+}
