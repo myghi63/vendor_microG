@@ -2,8 +2,8 @@
 
 Prebuilt [microG](https://microg.org) integration for LineageOS-style device
 trees: GmsCore, the Companion / Play Store proxy (Phonesky) and GsfProxy, plus
-Aurora Store and F-Droid, wired as system apps with the permission allowlists
-they need.
+Aurora Store, F-Droid and Android Auto, wired as system apps with the permission
+allowlists they need.
 
 ### Use
 
@@ -23,11 +23,29 @@ with signature spoofing everything should be green.
 | GsfProxy | `com.google.android.gsf` | no | [SaeedDev94/GsfProxy](https://github.com/SaeedDev94/GsfProxy/releases) (fork targeting SDK 36) |
 | Aurora Store | `com.aurora.store` | no | [AuroraOSS/AuroraStore](https://gitlab.com/AuroraOSS/AuroraStore/-/releases) |
 | F-Droid | `org.fdroid.fdroid` | no | [f-droid.org](https://f-droid.org/F-Droid.apk) |
+| Android Auto | `com.google.android.projection.gearhead` | yes | Google Play (APK pulled via Aurora; `update.sh` does not track it) |
 
 APKs are **presigned — do not resign them**: the microG signing key is what the
 framework spoof matches. GmsCore's JNI libs are pre-extracted into
 `proprietary/product/priv-app/GmsCore/lib/arm64/` (apps such as Google Maps
 `dlopen()` `libcronet` from there); `update.sh` refreshes them.
+
+Android Auto is bundled because wired projection only works on top of this
+stack: the app checks `MANAGE_USB` (signature|privileged) at startup — without
+the grant it shows "communication error 22" and refuses to project — and its
+Google API calls ride the signature spoofing above. Its allowlist covers every
+`signature|privileged` permission the APK requests (generated against
+`frameworks/base` — a missing entry fails the boot on user builds), its runtime
+perms are auto-granted via `default-permissions-android-auto.xml`, and the
+projection role holder is set by `MicroGFrameworkOverlay` below. The base APK
+ships with its **config splits** (`split_config.arm64_v8a/pt/xxhdpi.apk`,
+installed beside it by the `Android.mk` split prebuilts): the native libs live
+in the arm64 split (loaded straight from the APK) and the onboarding UI's
+density resources live in the xxhdpi split — a base-only install crashes the
+onboarding with `Resources$NotFoundException`. The USB accessory entry point
+(`gmscorecompat.FirstActivityImpl`) ships disabled in the APK manifest; the app
+re-enables it on `BOOT_COMPLETED` by itself. Bump manually via Aurora —
+`update.sh` does not track this app; pull the same split set.
 
 ### Signature-spoofing requirement
 
@@ -44,13 +62,15 @@ harmless on crDroid. `repo sync` discards it; re-source envsetup and check for
 
 - `privapp-permissions-microg.xml` → `/product/etc/permissions/` — required on
   user builds for the signature|privileged perms GmsCore/Phonesky request.
-- `default-permissions-microg.xml` → auto-grants microG's runtime permissions.
+- `default-permissions-microg.xml` → auto-grants microG's runtime permissions
+  (Android Auto's has its own `default-permissions-android-auto.xml`).
 - `sysconfig/*.xml` → exempts microG and the stores from battery optimization
   (`allow-in-power-save`, shown as "Unrestricted").
 - [`microg-permissions-helper`](https://github.com/Myghi63/android_packages_apps_microg-permissions-helper)
   → platform-signed headless app for what XML cannot express: AppOps modes
-  (install-unknown for the stores, overlay for GmsCore) and "open by default"
-  web-domain approvals. Config and rules live in its README.
+  (install-unknown for the stores, overlay for GmsCore), "open by default"
+  web-domain approvals and the Android Auto notification-listener pre-grant.
+  Config and rules live in its README.
 
 ### Updating the prebuilts
 

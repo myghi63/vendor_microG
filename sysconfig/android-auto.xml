@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exempt Android Auto from Doze / battery optimization: projection sessions
+     (wired or wireless) must keep running while the phone screen is off or
+     dozing, and the app needs location in the background for turn-by-turn. -->
+<config>
+    <allow-in-power-save package="com.google.android.projection.gearhead" />
+</config>

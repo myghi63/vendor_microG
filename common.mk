@@ -29,20 +29,29 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     microg-permissions-helper
 
+# Android Auto (wired projection). Companion to the microG stack: needs the
+# signature spoofing above plus MANAGE_USB allowlisted (see Android.bp).
+# Runtime perms auto-granted via default-permissions-android-auto.xml.
+PRODUCT_PACKAGES += \
+    AndroidAuto
+
 # privapp-permissions: signature|privileged perms for the privileged microG apps
-# (boot fails on user builds without this). default-permissions: auto-grant the
-# runtime perms so the user skips microG's in-app permission wizard.
+# and Android Auto (boot fails on user builds without this). default-permissions:
+# auto-grant the runtime perms so the user skips the in-app permission wizard.
 PRODUCT_COPY_FILES += \
     vendor/microG/permissions/privapp-permissions-microg.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-microg.xml \
     vendor/microG/permissions/privapp-permissions-microg-helper.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-microg-helper.xml \
-    vendor/microG/permissions/default-permissions-microg.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-microg.xml
+    vendor/microG/permissions/default-permissions-microg.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-microg.xml \
+    vendor/microG/permissions/privapp-permissions-android-auto.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-android-auto.xml \
+    vendor/microG/permissions/default-permissions-android-auto.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-android-auto.xml
 
-# sysconfig: exempt microG, Aurora and F-Droid from Doze / battery optimization
-# (allow-in-power-save, shown as "Unrestricted" in Settings).
+# sysconfig: exempt microG, Aurora, F-Droid and Android Auto from Doze / battery
+# optimization (allow-in-power-save, shown as "Unrestricted" in Settings).
 PRODUCT_COPY_FILES += \
     vendor/microG/sysconfig/microg.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/microg.xml \
     vendor/microG/sysconfig/aurora-store.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/aurora-store.xml \
-    vendor/microG/sysconfig/fdroid.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/fdroid.xml
+    vendor/microG/sysconfig/fdroid.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/fdroid.xml \
+    vendor/microG/sysconfig/android-auto.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/android-auto.xml
 
 # GmsCore JNI libraries.
 #

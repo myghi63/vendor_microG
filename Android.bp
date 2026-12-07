@@ -83,3 +83,40 @@ android_app_import {
         enabled: false,
     },
 }
+
+// -- Android Auto --------------------------------------------------------------
+//
+// Android Auto (Google), wired projection only. Not a microG component, but it
+// only works inside this bundle: projection needs the Google stack GmsCore/
+// Phonesky fake (signature spoofing above), and the USB path checks
+// MANAGE_USB (signature|privileged) at startup -- without the grant the app
+// shows "communication error 22" and refuses to project. Privileged prebuilt;
+// allowlisted in permissions/privapp-permissions-android-auto.xml (generated
+// against the protectionLevel of every permission the APK requests -- a
+// missing entry fails the boot on user builds). The base APK carries neither
+// the native libs nor the density-split resources the onboarding UI needs --
+// both live in the config splits, which are installed beside the base by the
+// Android.mk split prebuilts (PRODUCT_COPY_FILES rejects .apk destinations)
+// so the scanner parses the directory as a single cluster package; a
+// base-only install crashes the onboarding with Resources$NotFoundException.
+// The arm64 split's libs are stored uncompressed and 16-KiB aligned and load
+// straight from the APK (the base sets extractNativeLibs=false), so no lib
+// extraction is needed.
+// Source: Play/Aurora 18.1.664444 -- when bumping, pull the SAME split set.
+// The USB accessory entry point (gmscorecompat.FirstActivityImpl) is disabled
+// in the APK manifest by default; the app re-enables it itself on
+// BOOT_COMPLETED/MY_PACKAGE_REPLACED (ComponentInitReceiver), nothing to do
+// here. update.sh does not manage this app -- bump manually via Aurora.
+
+android_app_import {
+    name: "AndroidAuto",
+    owner: "microg",
+    apk: "proprietary/product/priv-app/AndroidAuto/AndroidAuto.apk",
+    presigned: true,
+    preprocessed: true,
+    privileged: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
