@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto-grant the runtime (dangerous) permissions Google TTS uses so the
+     engine works out of the box (Android Auto's onboarding needs one, and
+     Lineage ships none). fixed="false" lets the user still revoke them in
+     Settings. Landed at /product/etc/default-permissions/. -->
+<exceptions>
+    <exception package="com.google.android.tts">
+        <permission name="android.permission.POST_NOTIFICATIONS" fixed="false"/>
+        <permission name="android.permission.RECORD_AUDIO" fixed="false"/>
+    </exception>
+</exceptions>

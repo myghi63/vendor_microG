@@ -35,6 +35,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     AndroidAuto
 
+# Google TTS engine: Android Auto's onboarding needs one and Lineage ships
+# none. Regular app; runtime perms auto-granted via
+# default-permissions-google-tts.xml.
+PRODUCT_PACKAGES += \
+    GoogleTTS
+
 # Static framework RRO: makes Android Auto the default holder of the
 # SYSTEM_AUTOMOTIVE_PROJECTION role (static + systemOnly role; the holder is
 # what grants REQUEST_COMPANION_PROFILE_AUTOMOTIVE_PROJECTION). Lives here
@@ -50,7 +56,8 @@ PRODUCT_COPY_FILES += \
     vendor/microG/permissions/privapp-permissions-microg-helper.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-microg-helper.xml \
     vendor/microG/permissions/default-permissions-microg.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-microg.xml \
     vendor/microG/permissions/privapp-permissions-android-auto.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-android-auto.xml \
-    vendor/microG/permissions/default-permissions-android-auto.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-android-auto.xml
+    vendor/microG/permissions/default-permissions-android-auto.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-android-auto.xml \
+    vendor/microG/permissions/default-permissions-google-tts.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-google-tts.xml
 
 # sysconfig: exempt microG, Aurora, F-Droid and Android Auto from Doze / battery
 # optimization (allow-in-power-save, shown as "Unrestricted" in Settings).
@@ -79,13 +86,23 @@ PRODUCT_COPY_FILES += $(foreach lib,\
     $(wildcard vendor/microG/proprietary/product/priv-app/GmsCore/lib/arm64/*.so),\
     $(lib):$(TARGET_COPY_OUT_PRODUCT)/priv-app/GmsCore/lib/arm64/$(notdir $(lib)))
 
-# Android Auto split APKs: installed beside the base by the Android.mk
-# prebuilt modules (PRODUCT_COPY_FILES rejects .apk destinations, and the
-# splits must keep their Google signature); the package scanner parses each
-# app directory as a single cluster package, so the splits have to sit in
+# Android Auto / Google TTS split APKs: installed beside their bases by the
+# Android.mk prebuilt modules (PRODUCT_COPY_FILES rejects .apk destinations,
+# and the splits must keep their Google signature); the package scanner parses
+# each app directory as a single cluster package, so the splits have to sit in
 # the same directory as the base. Bump = replace the base + the splits
 # together.
 PRODUCT_PACKAGES += \
     AndroidAutoSplitConfigArm64V8a \
     AndroidAutoSplitConfigPt \
-    AndroidAutoSplitConfigXxhdpi
+    AndroidAutoSplitConfigXxhdpi \
+    GoogleTTSSplitConfigPt \
+    GoogleTTSSplitConfigXxhdpi
+
+# Google TTS native libs: the base sets extractNativeLibs=true, so the platform
+# expects them unpacked into nativeLibraryDir (GmsCore pattern; the arm64 split
+# is not shipped -- these files replace it). Wildcard-copied so a bump only
+# needs the .so files refreshed. arm64 only - the device is arm64-v8a.
+PRODUCT_COPY_FILES += $(foreach lib,\
+    $(wildcard vendor/microG/proprietary/product/app/GoogleTTS/lib/arm64/*.so),\
+    $(lib):$(TARGET_COPY_OUT_PRODUCT)/app/GoogleTTS/lib/arm64/$(notdir $(lib)))

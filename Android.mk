@@ -1,8 +1,8 @@
-# Split APK prebuilts for Android Auto.
+# Split APK prebuilts for the bundled apps (Android Auto, Google TTS).
 #
-# The base APK is imported by Android.bp (android_app_import), but it needs
-# its config splits installed BESIDE the base: the package scanner parses an
-# app directory as a single cluster package (ParsingPackageUtils
+# The base APKs are imported by Android.bp (android_app_import), but both
+# need their config splits installed BESIDE the base: the package scanner
+# parses an app directory as a single cluster package (ParsingPackageUtils
 # .parseClusterPackage), and a base-only install is broken (Android Auto
 # onboarding crashes on resources that live in split_config.xxhdpi).
 #
@@ -67,6 +67,34 @@ LOCAL_MODULE_SUFFIX := $(COMMON_ANDROID_PACKAGE_SUFFIX)
 LOCAL_SRC_FILES := proprietary/product/priv-app/AndroidAuto/split_config.xxhdpi.apk
 LOCAL_INSTALLED_MODULE_STEM := split_config.xxhdpi.apk
 LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/priv-app/AndroidAuto
+LOCAL_NO_STANDARD_LIBRARIES := true
+LOCAL_CERTIFICATE := PRESIGNED
+LOCAL_SDK_VERSION := current
+LOCAL_DEX_PREOPT := false
+include $(BUILD_PREBUILT)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := GoogleTTSSplitConfigPt
+LOCAL_MODULE_CLASS := APPS
+LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_SUFFIX := $(COMMON_ANDROID_PACKAGE_SUFFIX)
+LOCAL_SRC_FILES := proprietary/product/app/GoogleTTS/split_config.pt.apk
+LOCAL_INSTALLED_MODULE_STEM := split_config.pt.apk
+LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/app/GoogleTTS
+LOCAL_NO_STANDARD_LIBRARIES := true
+LOCAL_CERTIFICATE := PRESIGNED
+LOCAL_SDK_VERSION := current
+LOCAL_DEX_PREOPT := false
+include $(BUILD_PREBUILT)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := GoogleTTSSplitConfigXxhdpi
+LOCAL_MODULE_CLASS := APPS
+LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_SUFFIX := $(COMMON_ANDROID_PACKAGE_SUFFIX)
+LOCAL_SRC_FILES := proprietary/product/app/GoogleTTS/split_config.xxhdpi.apk
+LOCAL_INSTALLED_MODULE_STEM := split_config.xxhdpi.apk
+LOCAL_MODULE_PATH := $(TARGET_OUT_PRODUCT)/app/GoogleTTS
 LOCAL_NO_STANDARD_LIBRARIES := true
 LOCAL_CERTIFICATE := PRESIGNED
 LOCAL_SDK_VERSION := current

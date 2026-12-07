@@ -24,6 +24,7 @@ with signature spoofing everything should be green.
 | Aurora Store | `com.aurora.store` | no | [AuroraOSS/AuroraStore](https://gitlab.com/AuroraOSS/AuroraStore/-/releases) |
 | F-Droid | `org.fdroid.fdroid` | no | [f-droid.org](https://f-droid.org/F-Droid.apk) |
 | Android Auto | `com.google.android.projection.gearhead` | yes | Google Play (APK pulled via Aurora; `update.sh` does not track it) |
+| Google TTS | `com.google.android.tts` | no | Google Play (APK pulled from a device; `update.sh` does not track it) |
 
 APKs are **presigned — do not resign them**: the microG signing key is what the
 framework spoof matches. GmsCore's JNI libs are pre-extracted into
@@ -47,6 +48,14 @@ onboarding with `Resources$NotFoundException`. The USB accessory entry point
 re-enables it on `BOOT_COMPLETED` by itself. Bump manually via Aurora —
 `update.sh` does not track this app; pull the same split set.
 
+Google TTS is bundled because Android Auto's onboarding requires a TTS engine
+and Lineage ships none — without it every user hits a wall at first run (and
+may assume they need Google apps/Maps). Its dangerous perms are auto-granted
+via `default-permissions-google-tts.xml`; its native libs are pre-extracted
+into `proprietary/product/app/GoogleTTS/lib/arm64/` (the base sets
+`extractNativeLibs=true`; the arm64 split itself is not shipped), and the
+pt/xxhdpi resource splits ship beside the base. Bump manually.
+
 ### Signature-spoofing requirement
 
 microG only works when the framework recognizes the microG signature as
@@ -63,7 +72,7 @@ harmless on crDroid. `repo sync` discards it; re-source envsetup and check for
 - `privapp-permissions-microg.xml` → `/product/etc/permissions/` — required on
   user builds for the signature|privileged perms GmsCore/Phonesky request.
 - `default-permissions-microg.xml` → auto-grants microG's runtime permissions
-  (Android Auto's has its own `default-permissions-android-auto.xml`).
+  (Android Auto's and Google TTS's have their own `default-permissions-*.xml`).
 - `sysconfig/*.xml` → exempts microG and the stores from battery optimization
   (`allow-in-power-save`, shown as "Unrestricted").
 - [`microg-permissions-helper`](https://github.com/Myghi63/android_packages_apps_microg-permissions-helper)

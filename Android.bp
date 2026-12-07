@@ -120,3 +120,30 @@ android_app_import {
         enabled: false,
     },
 }
+
+// -- Google TTS ------------------------------------------------------------------
+//
+// Google text-to-speech engine (com.google.android.tts). Android Auto's
+// onboarding requires a TTS engine and Lineage ships none, so without this
+// every user of the bundle hits a wall at first run (and may get the
+// impression they need Google apps/Maps installed). Regular (non-privileged)
+// app; its dangerous perms are auto-granted via
+// permissions/default-permissions-google-tts.xml. The base sets
+// extractNativeLibs=true, so its native libs are pre-extracted from the arm64
+// config split into lib/arm64/ (GmsCore pattern; the ~36 MB arm64 split
+// itself is NOT shipped -- the extracted libs replace it). The pt/xxhdpi
+// resource splits ship beside the base (cluster package, as AndroidAuto).
+// Source: Play, pulled from a device -- versionCode 210698265 (2026-10
+// build). Bump manually; only the base + resource splits are tracked here.
+
+android_app_import {
+    name: "GoogleTTS",
+    owner: "microg",
+    apk: "proprietary/product/app/GoogleTTS/GoogleTTS.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
