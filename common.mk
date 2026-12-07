@@ -78,3 +78,14 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += $(foreach lib,\
     $(wildcard vendor/microG/proprietary/product/priv-app/GmsCore/lib/arm64/*.so),\
     $(lib):$(TARGET_COPY_OUT_PRODUCT)/priv-app/GmsCore/lib/arm64/$(notdir $(lib)))
+
+# Android Auto split APKs: installed beside the base by the Android.mk
+# prebuilt modules (PRODUCT_COPY_FILES rejects .apk destinations, and the
+# splits must keep their Google signature); the package scanner parses each
+# app directory as a single cluster package, so the splits have to sit in
+# the same directory as the base. Bump = replace the base + the splits
+# together.
+PRODUCT_PACKAGES += \
+    AndroidAutoSplitConfigArm64V8a \
+    AndroidAutoSplitConfigPt \
+    AndroidAutoSplitConfigXxhdpi
