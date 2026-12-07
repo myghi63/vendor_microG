@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Privileged-permission allowlist for the microG permissions helper
-    (packages/apps/microg-permissions-helper, platform-signed). Only the two
-    signature permissions it requests; normal perms (RECEIVE_BOOT_COMPLETED,
-    QUERY_ALL_PACKAGES) need no entry.
+    (packages/apps/microg-permissions-helper, platform-signed). The
+    signature|privileged permissions it requests; normal perms
+    (RECEIVE_BOOT_COMPLETED, QUERY_ALL_PACKAGES) need no entry. A priv-app
+    must allowlist every signature|privileged permission it requests; the
+    platform signature matching does NOT exempt it (omitting one fails the
+    boot on user builds: "Signature|privileged permissions not in
+    privileged permission allowlist").
 -->
 <permissions>
     <privapp-permissions package="com.myghi63.microgpermhelper">
         <permission name="android.permission.MANAGE_APP_OPS_MODES"/>
         <permission name="android.permission.UPDATE_DOMAIN_VERIFICATION_USER_SELECTION"/>
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
     </privapp-permissions>
 </permissions>
